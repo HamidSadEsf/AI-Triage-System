@@ -4,7 +4,13 @@ This repository contains a full-stack proof of concept for an intelligent, AI-po
 
 The application uses Google's Gemini 2.5 Pro model to automatically classify incoming support tickets, determine their urgency, extract key entities (like amounts, account types, or merchants), and route them to the appropriate department.
 
-![Dashboard Preview](./ui_preview.webp) *(Note: Add a screenshot of the UI here)*
+Below is a demonstration of the UI's layout and interactivity:
+
+![Dashboard Interaction Demo](./ui_demo.webp)
+
+And here is a demonstration of the dynamic AI-driven filtering:
+
+![Dynamic Filter Demo](./showcase.webp)
 
 ## Architecture
 
