@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BankSupport AI - Triage Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i data-lucide="shield-check" class="brand-icon"></i>
+                <span class="brand-name">BankSupport AI</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item active">
+                    <i data-lucide="inbox"></i>
+                    <span>Triage Queue</span>
+                    <span class="badge badge-subtle">14</span>
+                </button>
+                <button class="nav-item">
+                    <i data-lucide="users"></i>
+                    <span>Customers</span>
+                </button>
+                <button class="nav-item">
+                    <i data-lucide="bar-chart-2"></i>
+                    <span>Analytics</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="nav-item">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </button>
+                <button class="nav-item">
+                    <i data-lucide="help-circle"></i>
+                    <span>Help</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <!-- Header -->
+            <header class="workspace-header">
+                <div>
+                    <h1 class="page-title">Support Ticket Triage</h1>
+                    <p class="page-subtitle">Auto-classified via Gemini AI</p>
+                </div>
+
+                <div class="header-actions">
+                    <div class="search-bar">
+                        <i data-lucide="search"></i>
+                        <input type="text" placeholder="Search tickets, customers...">
+                    </div>
+
+                    <button class="icon-btn" aria-label="Notifications">
+                        <i data-lucide="bell"></i>
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Alex+Johnson&background=0A2540&color=fff"
+                            alt="User Avatar" class="avatar">
+                        <div class="user-info">
+                            <span class="user-name">A. Johnson</span>
+                            <span class="user-role">Support Agent</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 2-Column Content Area -->
+            <div class="content-layout">
+
+                <!-- Center Column: Ticket List -->
+                <section class="ticket-list-container">
+                    <div class="list-filters">
+                        <div class="filter-group">
+                            <button class="filter-btn active">All New</button>
+                            <button class="filter-btn">High Urgency</button>
+                            <button class="filter-btn">Fraud Flags</button>
+                        </div>
+                        <button class="btn btn-primary" id="btn-fetch-live">
+                            <i data-lucide="plus"></i> Process Live Ticket
+                        </button>
+                    </div>
+
+                    <!-- Table Header -->
+                    <div class="ticket-table-header">
+                        <div class="col-id">ID</div>
+                        <div class="col-customer">Customer</div>
+                        <div class="col-subject">Subject</div>
+                        <div class="col-intent">Predicted Intent</div>
+                        <div class="col-urgency">Urgency</div>
+                        <div class="col-time">Received</div>
+                    </div>
+
+                    <!-- Dynamic List Rendered by JS -->
+                    <div class="ticket-list" id="ticket-list-root">
+                        <!-- Items injected here -->
+                    </div>
+                </section>
+
+                <!-- Right Column: Context/Detail View -->
+                <aside class="ticket-detail-panel" id="detail-panel">
+                    <div class="empty-state" id="empty-state">
+                        <i data-lucide="inbox" class="empty-icon"></i>
+                        <h3>Select a ticket</h3>
+                        <p>Click on any ticket in the queue to view customer details, AI analysis, and suggested
+                            actions.</p>
+                    </div>
+
+                    <!-- Populated Details (Hidden by default) -->
+                    <div class="detail-content hidden" id="detail-content">
+                        <!-- Dynamic Details Header -->
+                        <div class="detail-header">
+                            <h2 class="detail-title" id="d-title">Ticket Title</h2>
+                            <span class="detail-id" id="d-id">#10000</span>
+                        </div>
+
+                        <!-- Customer Info Card -->
+                        <div class="card customer-card">
+                            <div class="customer-card-header">
+                                <h3 class="card-title">Customer Profile</h3>
+                                <button class="icon-btn-small" title="View Full Profile"><i
+                                        data-lucide="external-link"></i></button>
+                            </div>
+                            <div class="customer-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Name</span>
+                                    <span class="stat-value" id="d-customer-name">Jane Doe</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Customer ID</span>
+                                    <span class="stat-value" id="d-customer-id">C-89012</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Tier</span>
+                                    <span class="stat-value tier-badge" id="d-tier">Premier</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Original Message Card -->
+                        <div class="card message-card">
+                            <div class="card-title-row">
+                                <h3 class="card-title">Original Message</h3>
+                                <span class="time-stamp" id="d-time">3 mins ago</span>
+                            </div>
+                            <div class="message-bubble" id="d-message">
+                                <!-- Message content injected here -->
+                            </div>
+                        </div>
+
+                        <!-- AI Insights Card (Crucial for Triage) -->
+                        <div class="card ai-card">
+                            <div class="ai-header">
+                                <i data-lucide="sparkles" class="ai-icon"></i>
+                                <h3 class="card-title">Gemini AI Insights</h3>
+                            </div>
+
+                            <div class="ai-predictions">
+                                <div class="prediction-item">
+                                    <span class="p-label">Primary Intent:</span>
+                                    <span class="badge" id="d-intent-badge">Fraud/Dispute</span>
+                                </div>
+                                <div class="prediction-item">
+                                    <span class="p-label">Determined Urgency:</span>
+                                    <span class="badge badge-urgent" id="d-urgency-badge">High</span>
+                                </div>
+                            </div>
+
+                            <div class="ai-entities">
+                                <h4>Extracted Entities</h4>
+                                <ul class="entity-list" id="d-entities">
+                                    <!-- Entities injected here -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Action Area -->
+                        <div class="action-card">
+                            <h4 class="action-title">Suggested Actions</h4>
+                            <div class="action-buttons" id="d-actions">
+                                <!-- Action buttons injected here -->
+                            </div>
+
+                            <hr class="divider">
+
+                            <div class="quick-reply">
+                                <input type="text" placeholder="Add internal note or reply..." class="reply-input">
+                                <button class="btn btn-secondary icon-only"><i data-lucide="send"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
